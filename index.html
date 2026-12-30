@@ -1,47 +1,64 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ôn mạng máy tính căn bản</title>
+<meta name="theme-color" content="#131417">
 <meta name="claude:search" content="Ôn mạng máy tính căn bản, trang ôn thi cuối kỳ: lý thuyết 6 chương, cách tính nhanh lớp mạng và chia subnet, hình minh họa từ slide và sơ đồ cho từng mục, luyện trắc nghiệm tiếng Việt theo chương có giải thích từng phương án, thi thử tính giờ, thẻ tổng hợp câu sai. Trang đầu là mục lục sáu chương kèm tiến độ, có giao diện sáng và tối. Còn gọi là trang luyện đề, quiz, flashcard mạng máy tính.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f3f7fb,#0b1120);
-  --card:light-dark(#ffffff,#111a2e);
-  --ink:light-dark(#0f172a,#f1f5f9);
-  --mut:light-dark(#4e5e73,#94a3b8);
-  --line:light-dark(#d8e2ee,#1f2d47);
-  --soft:light-dark(#e8eff7,#17233a);
-  --blue:light-dark(#1d4ed8,#38bdf8);
-  --jacket:light-dark(#1d4ed8,#0284c7);
-  --jacket2:light-dark(#0891b2,#2563eb);
-  --ch-bg1:light-dark(#0f172a,#0d1526);
-  --ch-bg2:light-dark(#1e3a5f,#162b4a);
-  --sakura:light-dark(#bfdbfe,#1e3a5f);
-  --sakura-soft:light-dark(#eff6ff,#13223a);
-  --org:light-dark(#d97706,#fbbf24);
-  --ok:light-dark(#059669,#34d399);
-  --okb:light-dark(#e6f7f0,#102f28);
-  --no:light-dark(#dc2626,#f87171);
-  --nob:light-dark(#fef2f2,#381920);
-  --shadow:light-dark(0 12px 32px -12px rgba(15,23,42,.10),0 14px 36px -10px rgba(0,0,0,.55));
-  --shadow-sm:light-dark(0 2px 10px -4px rgba(15,23,42,.06),0 2px 10px -4px rgba(0,0,0,.35));
+  --bg:light-dark(#f3f7fb,#131417);
+  --card:light-dark(#ffffff,#1a1c21);
+  --ink:light-dark(#0f172a,#d5d2cc);
+  --mut:light-dark(#4e5e73,#939089);
+  --line:light-dark(#d8e2ee,#2d313b);
+  --soft:light-dark(#e8eff7,#22252c);
+  --blue:light-dark(#1d4ed8,#7ca1cf);
+  --jacket:light-dark(#1d4ed8,#3c6289);
+  --jacket2:light-dark(#0891b2,#4a739c);
+  --ch-bg1:light-dark(#0f172a,#161a22);
+  --ch-bg2:light-dark(#1e3a5f,#1f2735);
+  --sakura:light-dark(#bfdbfe,#2c3a4c);
+  --sakura-soft:light-dark(#eff6ff,#1b222d);
+  --org:light-dark(#d97706,#cf9e56);
+  --ok:light-dark(#059669,#6eb58c);
+  --okb:light-dark(#e6f7f0,#17251e);
+  --no:light-dark(#dc2626,#d17a7a);
+  --nob:light-dark(#fef2f2,#2a1c1e);
+  --shadow:light-dark(0 12px 32px -12px rgba(15,23,42,.10),0 10px 28px -12px rgba(0,0,0,.45));
+  --shadow-sm:light-dark(0 2px 10px -4px rgba(15,23,42,.06),0 2px 8px -4px rgba(0,0,0,.28));
   --dur-fast:140ms;--dur-base:220ms;--ease:cubic-bezier(.22,1,.36,1);
   --w-org:#d97706;--w-grn:#059669;--w-blu:#2563eb;--w-brn:#7c5a43;
-  --fb:light-dark(#e0ecff,#172c50);--fo:light-dark(#fef0dc,#422914);--fg:light-dark(#dff5ea,#12362a);--fp:light-dark(#efe8ff,#2c2150);--fr:light-dark(#fee7e7,#471b22);--fn:light-dark(#edf2f7,#222d42);
-  --sb:light-dark(#2563eb,#60a5fa);--so:light-dark(#c25e0a,#fbbf24);--sg:light-dark(#059669,#34d399);--sp:light-dark(#7c3aed,#a78bfa);--sr:light-dark(#dc2626,#f87171);--sn:light-dark(#64748b,#94a3b8);
+  --fb:light-dark(#e0ecff,#1b283b);--fo:light-dark(#fef0dc,#332517);--fg:light-dark(#dff5ea,#162b22);--fp:light-dark(#efe8ff,#27203a);--fr:light-dark(#fee7e7,#351d21);--fn:light-dark(#edf2f7,#23262e);
+  --sb:light-dark(#2563eb,#7ca1cf);--so:light-dark(#c25e0a,#cf9e56);--sg:light-dark(#059669,#6eb58c);--sp:light-dark(#7c3aed,#9d8cc7);--sr:light-dark(#dc2626,#d17a7a);--sn:light-dark(#64748b,#8e94a0);
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] .pri{color:#eceae4;box-shadow:0 4px 12px -4px rgba(0,0,0,.45)}
+:root[data-theme=dark] .pri:hover:not([disabled]){color:#f3f1ec;filter:brightness(1.06)}
+:root[data-theme=dark] figure img{filter:brightness(.76) contrast(.95) sepia(.06);opacity:.94;background:#262523;transition:filter .2s ease}
+:root[data-theme=dark] figure:hover img{filter:brightness(.86) contrast(.97) sepia(.03)}
+:root[data-theme=dark] figure.ex,:root[data-theme=dark] .card figure.ex{background:#22211f;color:#c9c5be;border-color:var(--line)}
+:root[data-theme=dark] figure.ex figcaption{color:var(--mut)}
+:root[data-theme=dark] dialog.zoom img{filter:brightness(.82) contrast(.96) sepia(.05)}
+:root[data-theme=dark] .cls{filter:brightness(.82) saturate(.80)}
+:root[data-theme=dark] #net-canvas{opacity:.40}
+:root[data-theme=dark] body:not(.is-home) #net-canvas{opacity:.12}
+:root[data-theme=dark] .chh{color:#e2dfd9;border-bottom-color:var(--line)}
+:root[data-theme=dark] .chh .btn{background:#262b35;color:#e2dfd9;border-color:var(--line);box-shadow:none}
+:root[data-theme=dark] .chh .btn:hover{background:#2f3643;color:#f0ede7}
+:root[data-theme=dark] .chh .btn+.btn{background:transparent;color:#c9c5be;border-color:var(--line)}
+:root[data-theme=dark] .chh .btn+.btn:hover{background:#222630;border-color:var(--blue);color:#e2dfd9}
+:root[data-theme=dark] nav.sidebar b{color:#161414}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{
   margin:0;
   background-color:var(--bg);
   background-image:
-    radial-gradient(light-dark(rgba(37,99,235,.09),rgba(56,189,248,.10)) 1px, transparent 1px),
-    radial-gradient(circle at 14% 6%, light-dark(rgba(37,99,235,.06),rgba(56,189,248,.11)) 0%, transparent 45%),
-    radial-gradient(circle at 86% 18%, light-dark(rgba(8,145,178,.05),rgba(16,185,129,.08)) 0%, transparent 42%);
+    radial-gradient(light-dark(rgba(37,99,235,.09),rgba(213,210,204,.035)) 1px, transparent 1px),
+    radial-gradient(circle at 14% 6%, light-dark(rgba(37,99,235,.06),rgba(124,161,207,.04)) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, light-dark(rgba(8,145,178,.05),rgba(110,181,140,.03)) 0%, transparent 42%);
   background-size:24px 24px, 100% 100%, 100% 100%;
   background-attachment:fixed;
   color:var(--ink);
@@ -119,7 +136,7 @@ body{padding-left:244px}
 nav.sidebar{
   position:fixed;top:0;left:0;bottom:0;width:244px;z-index:30;
   display:flex;flex-direction:column;
-  background:light-dark(rgba(255,255,255,.92),rgba(15,23,42,.94));
+  background:light-dark(rgba(255,255,255,.92),rgba(22,24,29,.95));
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-right:1px solid var(--line);
   transition:transform var(--dur-base) var(--ease);
@@ -152,7 +169,7 @@ nav.sidebar b{background:var(--no);color:#fff;border-radius:99px;padding:1px 7px
   .mob-bar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     position:sticky;top:0;z-index:20;padding:10px 14px;
-    background:light-dark(rgba(243,247,251,.92),rgba(11,17,32,.92));
+    background:light-dark(rgba(243,247,251,.92),rgba(19,20,23,.94));
     backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
   }
   .mob-menu-btn{min-height:40px;padding:6px 12px;border-radius:10px;box-shadow:none;font-size:14px}
@@ -185,7 +202,7 @@ main>section:not([hidden]){animation:viewIn 220ms var(--ease)}
 #v-hoc{padding-block:clamp(24px,3.5vw,40px) 64px}
 .hero-card{
   position:relative;overflow:hidden;text-align:center;
-  background:light-dark(#f2f6f3,#182022);
+  background:light-dark(#f2f6f3,#181a20);
   border:1px solid var(--line);border-radius:26px;
   padding:clamp(36px,5.5vw,64px) clamp(20px,4vw,44px) clamp(160px,23vw,275px);
   box-shadow:var(--shadow);
@@ -194,25 +211,25 @@ main>section:not([hidden]){animation:viewIn 220ms var(--ease)}
 .hero-bg{position:absolute;inset:0;z-index:-2;pointer-events:none}
 .hero-card::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 75% 65% at 50% 48%, light-dark(rgba(243,247,251,.84),rgba(11,17,32,.78)) 0%, transparent 100%);
+  background:radial-gradient(ellipse 75% 65% at 50% 48%, light-dark(rgba(243,247,251,.84),rgba(19,20,23,.82)) 0%, transparent 100%);
 }
 .hero-tag{
   display:inline-flex;align-items:center;gap:8px;
   font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--ink);
-  background:light-dark(rgba(255,255,255,.88),rgba(17,26,46,.86));
+  background:light-dark(rgba(255,255,255,.88),rgba(26,28,33,.90));
   backdrop-filter:blur(10px);
   border:1px solid var(--line);
   padding:6px 14px;border-radius:99px;margin-bottom:18px;
   box-shadow:var(--shadow-sm);
 }
-.live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px light-dark(rgba(5,150,105,.18),rgba(52,211,153,.22))}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px light-dark(rgba(5,150,105,.18),rgba(110,181,140,.18))}
 .hero-card h1{
   font-size:clamp(34px,5.4vw,58px);line-height:1.1;margin:0 auto 14px;
   max-width:18ch;letter-spacing:-.03em;
 }
 .hero-card h1 span{
   display:block;
-  background:linear-gradient(120deg,var(--blue),light-dark(#0891b2,#34d399));
+  background:linear-gradient(120deg,var(--blue),light-dark(#0891b2,#6eb58c));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero-sub{max-width:54ch;margin:0 auto 22px;font-size:15.5px;color:var(--mut);line-height:1.65}
@@ -222,8 +239,8 @@ main>section:not([hidden]){animation:viewIn 220ms var(--ease)}
 }
 .hero-feats>div{
   padding:12px 14px;border-radius:14px;
-  background:light-dark(rgba(255,255,255,.72),rgba(24,32,34,.66));
-  backdrop-filter:blur(8px);border:1px solid light-dark(rgba(212,224,219,.9),rgba(45,58,61,.9));
+  background:light-dark(rgba(255,255,255,.72),rgba(26,28,33,.78));
+  backdrop-filter:blur(8px);border:1px solid light-dark(rgba(212,224,219,.9),rgba(45,49,59,.9));
 }
 .hero-feats .fi{
   width:32px;height:32px;border-radius:10px;margin:0 auto 6px;
@@ -6036,7 +6053,7 @@ const root=document.documentElement,tb=$('btn-theme'),sb=$('btn-sakura'),cv=$('n
 const sunSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
 const moonSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
 const sysDark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
-const applyTheme=t=>{root.dataset.theme=t;try{localStorage.setItem('mmt-theme',t)}catch(e){}tb.innerHTML=(t=='dark'?sunSVG+'<span>Sáng</span>':moonSVG+'<span>Tối</span>');tb.setAttribute('aria-label',t=='dark'?'Chuyển sang giao diện sáng Blueprint':'Chuyển sang giao diện tối Night NOC')};
+const applyTheme=t=>{root.dataset.theme=t;try{localStorage.setItem('mmt-theme',t)}catch(e){}const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=t=='dark'?'#131417':'#f3f7fb';tb.innerHTML=(t=='dark'?sunSVG+'<span>Sáng</span>':moonSVG+'<span>Tối</span>');tb.setAttribute('aria-label',t=='dark'?'Chuyển sang giao diện sáng Blueprint':'Chuyển sang giao diện tối dịu mắt')};
 let savedTheme='';try{savedTheme=localStorage.getItem('mmt-theme')||''}catch(e){}
 applyTheme(savedTheme==='dark'||savedTheme==='light'?savedTheme:(sysDark()?'dark':'light'));
 tb.onclick=()=>applyTheme(root.dataset.theme=='dark'?'light':'dark');
@@ -6060,10 +6077,10 @@ const drawNet=()=>{
   ctx.clearRect(0,0,W,H);
   if(!netOn)return;
   const dark=root.dataset.theme==='dark';
-  const lineCol=dark?'rgba(56,189,248,':'rgba(29,78,216,';
-  const nodeCol=dark?'rgba(148,163,184,0.55)':'rgba(30,58,138,0.34)';
-  const hubCol=dark?'#38bdf8':'#2563eb';
-  const pktCol=dark?'#34d399':'#0891b2';
+  const lineCol=dark?'rgba(124,161,207,':'rgba(29,78,216,';
+  const nodeCol=dark?'rgba(147,144,137,0.42)':'rgba(30,58,138,0.34)';
+  const hubCol=dark?'#7ca1cf':'#2563eb';
+  const pktCol=dark?'#6eb58c':'#0891b2';
   const maxD=Math.min(210,Math.max(130,W*0.16));
   const edges=[];
   for(const n of nodes){
