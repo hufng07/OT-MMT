@@ -5451,21 +5451,70 @@ Import-Csv users.csv | ForEach-Object { New-ADUser ... }   # tạo hàng loạt
 
 <section id="v-sai" hidden>
 <style>
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.tabs button{border-radius:99px}
-.tabs button[aria-pressed=true]{background:var(--jacket);color:#fff;border-color:transparent}
-.weak{display:grid;gap:8px;max-width:640px;margin:10px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
-.weak a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-size:14.5px}
-.weak i{height:10px;background:linear-gradient(90deg,var(--no),var(--org));border-radius:99px}
-.weak a:hover{color:var(--blue)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;box-shadow:var(--shadow-sm)}
-.card .qq{font-size:17px;margin:6px 0 12px}.card p{margin:8px 0}
-.pk{border-radius:10px;padding:11px 14px;margin:8px 0}.pk.n{background:var(--nob)}.pk.y{background:var(--okb)}.pk>b{display:block;font-size:13.5px;margin-bottom:2px}.pk.n>b{color:var(--no)}.pk.y>b{color:var(--ok)}
-.card summary{cursor:pointer;padding:8px 0;font-weight:500;color:var(--blue)}.card details li{margin:7px 0}
-.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:clamp(26px,5vw,52px);max-width:720px;box-shadow:var(--shadow-sm)}
+#v-sai .in>p{margin:4px 0 14px;font-size:14.5px}
+.sai-wrap{max-width:880px}
+.weak{display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;margin:0 0 14px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.weak-lbl{font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-right:2px}
+.weak a{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;line-height:1.4;transition:border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.weak a:hover{border-color:var(--blue);color:var(--blue)}
+.weak a b{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--nob);color:var(--no);font-size:11.5px;font-weight:700}
+.sai-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.seg button{min-height:34px;padding:5px 12px;border:0;border-radius:7px;background:transparent;box-shadow:none;font-size:13.5px;font-weight:500;color:var(--mut);gap:6px}
+.seg button:hover:not([disabled]){background:transparent;color:var(--ink);box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--shadow-sm)}
+.seg button span{font-size:12px;padding:1px 6px;border-radius:99px;background:var(--line);color:var(--ink);font-weight:600}
+.seg button[aria-pressed=true] span{background:var(--jacket);color:#fff}
+.sai-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sai-act select{min-height:36px;padding:5px 10px;font-size:13.5px;border-radius:9px}
+.sai-act button{min-height:36px;padding:6px 14px;font-size:13.5px;border-radius:9px}
+.cards{display:flex;flex-direction:column;gap:12px;max-width:880px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);transition:border-color var(--dur-fast) var(--ease)}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.cd-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut)}
+.cd-bad{padding:2px 8px;border-radius:99px;background:var(--nob);color:var(--no);font-weight:600;font-size:11.5px}
+.card .qq{font-size:15.5px;font-weight:600;line-height:1.45;margin:5px 0 10px;max-width:none}
+.card p{margin:6px 0}
+.cd-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+@media(max-width:620px){.cd-cmp{grid-template-columns:1fr}}
+.pk{border-radius:9px;padding:8px 11px;margin:0;font-size:13.5px;line-height:1.48;border:1px solid transparent}
+.pk.n{background:var(--nob);border-color:color-mix(in srgb,var(--no) 25%,transparent)}
+.pk.y{background:var(--okb);border-color:color-mix(in srgb,var(--ok) 25%,transparent)}
+.pk>b{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.pk.n>b{color:var(--no)}.pk.y>b{color:var(--ok)}
+.pk p{margin:3px 0}.pk small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.cd-match{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.cd-mrow{display:grid;grid-template-columns:minmax(90px,.85fr) minmax(0,2.2fr);gap:6px 12px;align-items:baseline;padding:6px 10px;border-radius:8px;background:var(--soft);font-size:13.5px;line-height:1.45;border-left:3px solid var(--no)}
+@media(max-width:560px){.cd-mrow{grid-template-columns:1fr;gap:2px}}
+.cd-mterm{font-weight:600;color:var(--ink)}
+.cd-mdiff{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px}
+.cd-x{color:var(--no);text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.9}
+.cd-x.em{text-decoration:none;font-style:italic;opacity:.85}
+.cd-arr{color:var(--mut);font-size:12px}
+.cd-y{color:var(--ok);font-weight:600}
+.cd-okp{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+.cd-okp summary{cursor:pointer;padding:2px 0;color:var(--ok);font-weight:500;list-style:none}
+.cd-okp summary::-webkit-details-marker{display:none}
+.cd-okp summary::before{content:'▸ ';font-size:11px}.cd-okp[open] summary::before{content:'▾ '}
+.cd-oklist{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:5px;padding:6px 10px;border-radius:8px;background:var(--okb);font-size:12.5px;color:var(--ink)}
+.cd-exp{font-size:13.5px;line-height:1.55;margin:9px 0 0;color:var(--ink)}
+.cd-exp>b{color:var(--mut);font-weight:600}
+.cd-more{margin-top:8px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.cd-more summary{cursor:pointer;padding:7px 11px;font-size:13px;font-weight:500;color:var(--blue);list-style:none;display:flex;align-items:center;gap:6px}
+.cd-more summary::-webkit-details-marker{display:none}
+.cd-more summary::before{content:'▸';font-size:11px;transition:transform var(--dur-fast) var(--ease)}
+.cd-more[open] summary::before{transform:rotate(90deg)}
+.cd-more-b{padding:2px 12px 12px;font-size:13.5px}
+.cd-more-b ul{margin:6px 0 0;padding-left:18px}.cd-more-b li{margin:5px 0}
+.cd-more-b figure{margin:6px 0 0;max-width:460px}
+.cd-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.cd-lnk{font-size:13px;color:var(--mut);text-decoration:none}
+.cd-lnk:hover{color:var(--blue);text-decoration:underline}
+.cd-btns{display:flex;flex-wrap:wrap;gap:6px}
+.cd-btns button{min-height:32px;padding:4px 11px;font-size:13px;border-radius:8px;box-shadow:none}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:clamp(24px,4vw,44px);max-width:720px;box-shadow:var(--shadow-sm)}
 </style>
-<div class="in"><h1>Thẻ câu sai</h1><p class="mut" style="max-width:66ch">Mỗi câu bạn làm sai thành một thẻ: bạn đã chọn gì, vì sao phương án đó sai, vì sao đáp án kia đúng. Làm lại đúng thì thẻ tự chuyển sang "Đã sửa".</p><div id="saib"></div></div>
+<div class="in"><h1>Thẻ câu sai</h1><p class="mut" style="max-width:66ch">Tóm tắt nhanh các câu bạn làm sai để ôn lại gọn gàng. Làm lại đúng thì thẻ tự chuyển sang "Đã sửa".</p><div id="saib" class="sai-wrap"></div></div>
 </section>
 
 <section id="v-lech" hidden><div class="in"><h1>Những câu đáp án đề bị lệch</h1><p style="max-width:72ch">Đáp án in trong file đề cuối kỳ (bản Studocu) không phải câu nào cũng đúng. Dưới đây là 27 chỗ tui thấy sai, thiếu hoặc mâu thuẫn khi đối chiếu với slide thầy Hậu và giáo trình. Nếu gặp lại y nguyên trong phòng thi, nên chọn theo kiến thức đúng; câu nào còn phân vân thì hỏi thầy trước.</p><div class="scroll"><table><thead><tr><th style="width:30%">Câu hỏi</th><th style="width:26%">Đáp án đúng</th><th>Lệch chỗ nào</th></tr></thead><tbody id="lechb"></tbody></table></div></div></section>
@@ -5923,15 +5972,27 @@ if(b.dataset.o!=null){const id=s.ids[s.i],q=byId[id],j=+b.dataset.o,a=s.a[id]||(
 $('qz').addEventListener('change',e=>{const m=e.target.dataset.m;if(m==null)return;const s=S.ss,id=s.ids[s.i],a=s.a[id]||(s.a[id]={v:{}});if(e.target.value==='')delete a.v[m];else a.v[m]=+e.target.value;save()});
 addEventListener('keydown',e=>{if(cur!='luyen'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;const s=S.ss;if(!s||s.done)return;const k=e.key.toLowerCase(),n='abcdefgh'.indexOf(k)>=0?'abcdefgh'.indexOf(k):+k>=1&&+k<=8?+k-1:-1;if(n>=0){const b=document.querySelectorAll('#ops .op')[n];if(b&&!b.disabled)b.click()}else if(e.key=='ArrowRight')mv(s.i+1);else if(e.key=='ArrowLeft')mv(s.i-1);else if(e.key=='Enter'&&e.target.tagName!='BUTTON'&&e.target.tagName!='A'){const b=$('ck')||$('nx');if(b)b.click()}});
 /* ---------- wrong cards ---------- */
-const card=(q,p,plain)=>{const v=p||(q.t=='x'?{}:[]),e=!has(v);const mine=e?'<p>Bạn bỏ trống câu này.</p>':q.t=='x'?why(q,v):v.map(i=>`<p><b>${q.o[i][0]}</b>${q.o[i][1]?' (đúng)':''}</p>${q.o[i][1]?'':`<p>Sai vì: ${q.o[i][2]}</p>`}`).join('')+(q.t=='m'?why(q,v.filter(i=>q.o[i][1])):'');
-const oth=q.t=='x'?[]:q.o.filter((o,i)=>!o[1]&&!v.includes(i));
-return`<div class="card"><div class="src">Chương ${q.c} · ${srcs(q)}${S.r[q.id]&&S.r[q.id].w>1?` · đã sai ${S.r[q.id].w} lần`:''}</div><div class="qq">${q.q}</div>${fig(q)}<div class="pk n"><b>Bạn chọn</b>${mine}</div><div class="pk y"><b>Đáp án đúng</b>${q.t=='x'?q.p.map(x=>`<p>${x[0]} → <b>${x[1]}</b></p>`).join(''):q.o.filter(o=>o[1]).map(o=>`<p><b>${o[0]}</b></p>`).join('')}</div><p><b>Vì sao:</b> ${q.e}</p>${exf(q)}${warn(q)}${oth.length?`<details><summary>Vì sao các phương án còn lại sai</summary><ul>${oth.map(o=>`<li><b>${o[0]}</b>: ${o[2]}</li>`).join('')}</ul></details>`:''}<p>${link(q)}</p>${plain?'':`<div class="row"><button class="pri" data-re="${q.id}">Làm lại câu này</button>${S.r[q.id]&&!S.r[q.id].k&&!S.r[q.id].g?`<button data-ok="${q.id}">Đã hiểu, gỡ thẻ</button>`:''}</div>`}</div>`};
+const card=(q,p,plain)=>{const v=p||(q.t=='x'?{}:[]),e=!has(v);
+let ans='';
+if(q.t=='x'){
+  const wr=[],ok=[];
+  q.p.forEach((pr,i)=>{const pk=v[i]!=null&&q.p[v[i]]?q.p[v[i]][1]:null;if(pk==pr[1])ok.push(pr);else wr.push([pr[0],pk,pr[1]])});
+  ans=`<div class="cd-match">${wr.map(([k,pk,r])=>`<div class="cd-mrow"><span class="cd-mterm">${k}</span><span class="cd-mdiff"><span class="cd-x${pk?'':' em'}">${pk||'chưa nối'}</span><span class="cd-arr">→</span><span class="cd-y">${r}</span></span></div>`).join('')}${ok.length?`<details class="cd-okp"><summary>Đã nối đúng ${ok.length}/${q.p.length} cặp</summary><div class="cd-oklist">${ok.map(x=>`<span><b>${x[0]}</b> → ${x[1]}</span>`).join('')}</div></details>`:''}</div>`;
+}else{
+  const mine=e?'<p class="mut">Bỏ trống câu này.</p>':v.map(i=>`<p><b>${q.o[i][0]}</b>${q.o[i][1]?' <span style="color:var(--ok)">(đúng)</span>':''}${!q.o[i][1]&&q.o[i][2]?`<small>${q.o[i][2]}</small>`:''}</p>`).join('')+(q.t=='m'&&q.o.some((o,i)=>o[1]&&!v.includes(i))?`<p><small>Bỏ sót: ${q.o.filter((o,i)=>o[1]&&!v.includes(i)).map(o=>o[0]).join('; ')}</small></p>`:'');
+  ans=`<div class="cd-cmp"><div class="pk n"><b>✗ Bạn chọn</b>${mine}</div><div class="pk y"><b>✓ Đáp án đúng</b>${q.o.filter(o=>o[1]).map(o=>`<p><b>${o[0]}</b></p>`).join('')}</div></div>`;
+}
+const oth=q.t=='x'?[]:q.o.filter((o,i)=>!o[1]&&!v.includes(i)),ex=exf(q);
+const moreLbl=ex&&oth.length?`Xem hình minh họa & ${oth.length} phương án khác`:ex?'Xem hình minh họa':oth.length?`Vì sao ${oth.length} phương án còn lại sai`:'';
+const more=moreLbl?`<details class="cd-more"><summary>${moreLbl}</summary><div class="cd-more-b">${ex}${oth.length?`<ul>${oth.map(o=>`<li><b>${o[0]}</b>: ${o[2]}</li>`).join('')}</ul>`:''}</div></details>`:'';
+const w=S.r[q.id]&&S.r[q.id].w;
+return`<div class="card"><div class="cd-top"><span>Chương ${q.c} · ${srcs(q)}</span>${w>1?`<span class="cd-bad">Sai ${w} lần</span>`:''}</div><div class="qq">${q.q}</div>${fig(q)}${ans}<div class="cd-exp"><b>Giải thích:</b> ${q.e}</div>${warn(q)}${more}<div class="cd-ft"><a class="cd-lnk" href="#${q.a}">Đọc lại: ${E(TT[q.a]||'lý thuyết')} ↗</a>${plain?'':`<div class="cd-btns">${S.r[q.id]&&!S.r[q.id].k&&!S.r[q.id].g?`<button data-ok="${q.id}">Đã hiểu</button>`:''}<button class="pri" data-re="${q.id}">Làm lại</button></div>`}</div></div>`};
 let tab='b',fc='',lim=24;const sai=()=>{const B=bad(),X=fixed(),A=(tab=='b'?B:X).filter(q=>!fc||q.c==fc),z=$("saib");
 if(!B.length&&!X.length){z.innerHTML='<div class="empty"><h2 style="margin-top:0">Chưa có thẻ nào</h2><p>Làm vài câu trước đã. Câu nào sai sẽ tự nằm ở đây kèm lời giải thích cho từng phương án.</p><div class="row"><button class="pri" data-go="1">Luyện chương 1</button><a class="btn" href="#luyen">Chọn bộ câu hỏi khác</a></div></div>';return}
 const t={};B.forEach(q=>t[q.a]=(t[q.a]||0)+1);const T=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,6);
-z.innerHTML=`${T.length?`<h2 style="font-size:20px;margin:18px 0 4px">Bạn hay sai ở</h2><div class="weak">${T.map(([k,n])=>`<a href="#${k}"><span>${E(TT[k])}</span><i style="width:${n/T[0][1]*100}%"></i><b>${n}</b></a>`).join('')}</div>`:''}
-<div class="tabs"><button data-tab="b" aria-pressed="${tab=='b'}">Cần sửa (${B.length})</button><button data-tab="x" aria-pressed="${tab=='x'}">Đã sửa (${X.length})</button><select id="s-c" aria-label="Lọc theo chương"><option value="">Mọi chương</option>${[1,2,3,4,5,6].map(i=>`<option value="${i}"${fc==i?' selected':''}>Chương ${i}</option>`).join('')}</select>${A.length?`<button class="pri" data-all="1">Làm lại ${A.length} câu này</button>`:''}</div>
-${A.length?`<div class="cards">${A.sort((a,b)=>S.r[b.id].t-S.r[a.id].t).slice(0,lim).map(q=>card(q,S.r[q.id].p)).join('')}</div>${A.length>lim?`<p><button data-more="1">Xem thêm ${A.length-lim} thẻ</button></p>`:''}`:`<div class="empty"><p style="margin:0">${tab=='b'?'Không còn câu nào cần sửa ở mục này.':'Chưa có câu nào được sửa ở mục này.'}</p></div>`}`;
+z.innerHTML=`${T.length?`<div class="weak"><span class="weak-lbl">Hay sai ở</span>${T.map(([k,n])=>`<a href="#${k}"><span>${E(TT[k])}</span><b>${n}</b></a>`).join('')}</div>`:''}
+<div class="sai-bar"><div class="seg"><button data-tab="b" aria-pressed="${tab=='b'}">Cần sửa <span>${B.length}</span></button><button data-tab="x" aria-pressed="${tab=='x'}">Đã sửa <span>${X.length}</span></button></div><div class="sai-act"><select id="s-c" aria-label="Lọc theo chương"><option value="">Mọi chương</option>${[1,2,3,4,5,6].map(i=>`<option value="${i}"${fc==i?' selected':''}>Chương ${i}</option>`).join('')}</select>${A.length?`<button class="pri" data-all="1">Làm lại ${A.length} câu</button>`:''}</div></div>
+${A.length?`<div class="cards">${A.sort((a,b)=>S.r[b.id].t-S.r[a.id].t).slice(0,lim).map(q=>card(q,S.r[q.id].p)).join('')}</div>${A.length>lim?`<p style="margin-top:14px"><button data-more="1">Xem thêm ${A.length-lim} thẻ</button></p>`:''}`:`<div class="empty"><p style="margin:0">${tab=='b'?'Không còn câu nào cần sửa ở mục này.':'Chưa có câu nào được sửa ở mục này.'}</p></div>`}`;
 $('s-c').onchange=e=>{fc=e.target.value;lim=24;sai()};
 z._A=A.map(q=>q.id)};
 $("saib").addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tab){tab=d.tab;lim=24;sai()}else if(d.all)start(shuf($("saib")._A));else if(d.more){lim+=24;sai()}else if(d.re)start([d.re]);else if(d.ok){S.r[d.ok].g=1;S.r[d.ok].t=Date.now();save();nav();sai()}else if(d.go){setF({c:'1'});start(pick())}});
